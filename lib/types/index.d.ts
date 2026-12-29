@@ -13,7 +13,6 @@
  * targets editor card in Settings → Plugins.
  */
 import type { Context } from '@deepseek-ai/cordis';
-import z from '@deepseek-ai/schemastery';
 import type { OpenTarget, ResolvedConfig } from './types.ts';
 /** Cordis plugin name (the Loader entry and client bundle id). */
 export declare const name = "dsh-open-in";
@@ -32,21 +31,7 @@ export interface Config {
 export interface ConfigInput {
     targets?: OpenTarget[] | null;
 }
-export declare const OpenTargetSchema: z<Schemastery.ObjectS<NoInfer<{
-    id: z<string, string, "defined">;
-    label: z<string, string, "defined">;
-    command: z<string, string, "defined">;
-    args: z<string[], string[], "defined">;
-    platforms: z<string[], string[], "defined">;
-    enabled: z<boolean, boolean, "defined">;
-}>>, Schemastery.ObjectT<NoInfer<{
-    id: z<string, string, "defined">;
-    label: z<string, string, "defined">;
-    command: z<string, string, "defined">;
-    args: z<string[], string[], "defined">;
-    platforms: z<string[], string[], "defined">;
-    enabled: z<boolean, boolean, "defined">;
-}>>, "plain">;
+export declare const OpenTargetSchema: Schemastery<Partial<OpenTarget>, OpenTarget>;
 /**
  * Configuration schema: deployment-varying choices stay tunable from
  * cordis.yml AND from Settings → Plugins (the settings namespace shares this

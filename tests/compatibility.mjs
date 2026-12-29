@@ -6,11 +6,11 @@ import { execFileSync } from 'node:child_process'
 // npm_execpath is the pnpm CLI JS entry when invoked via `pnpm run`.
 const cli = process.env.npm_execpath
 if (!cli) throw new Error('Run with pnpm run test:compat')
-for (const version of ['0.1.2-rc.1', '0.2.2-rc.5', '0.3.0-rc.4']) {
+for (const version of ['0.1.2-rc.1', '0.2.2-rc.5', '0.3.0-rc.4', '0.4.0-rc.1']) {
   const dir = await mkdtemp(join(tmpdir(), 'dsh-open-in-compat-'))
   await writeFile(join(dir, 'package.json'), JSON.stringify({
     private: true, type: 'module', dependencies: {
-      '@deepseek-ai/cordis': version === '0.3.0-rc.4' ? '4.2.1' : version === '0.2.2-rc.5' ? '4.1.0' : '4.0.3',
+      '@deepseek-ai/cordis': version === '0.4.0-rc.1' ? '4.3.0' : version === '0.3.0-rc.4' ? '4.2.1' : version === '0.2.2-rc.5' ? '4.1.0' : '4.0.3',
       '@deepseek-ai/dsh-typert-protocol': version,
       '@deepseek-ai/dsh-typert-registry': version,
       react: version === '0.3.0-rc.4' ? '^19.0.0' : '18.3.1',
@@ -57,7 +57,7 @@ runInNewContext(readFileSync(new URL('./client.js', import.meta.url), 'utf8'), {
   window: { __ModuleLoader__: { load: ({ factory }) => { client = factory(require) } } },
   console, document: { getElementById: () => ({} ) },
 })
-const modern = '${version}' === '0.3.0-rc.4'
+const modern = ['0.3.0-rc.4', '0.4.0-rc.1'].includes('${version}')
 const registered = []
 const effects = []
 const present = new Set(modern ? ['settings.section'] : ['settings.plugin.item', 'sidebar.workspaces.row-menu'])

@@ -42,7 +42,7 @@ export interface ConfigInput {
   targets?: OpenTarget[] | null
 }
 
-export const OpenTargetSchema = z.object({
+export const OpenTargetSchema: Schemastery<Partial<OpenTarget>, OpenTarget> = z.object({
   id: z.string().required(),
   label: z.string().default(''),
   command: z.string().required(),
