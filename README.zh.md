@@ -4,9 +4,9 @@
 ![license](https://badgen.net/badge/license/MIT/blue)
 [![GitHub](https://badgen.net/badge/github/nevermindzzt%2Fdsh-open-in/black)](https://github.com/nevermindzzt/dsh-open-in)
 
-在 DeepSeek Harness Web 界面中直接打开工作区目录到你选择的程序 ——
+在 DeepSeek Harness Web 界面中直接打开工作区或会话目录到你选择的程序 ——
 VS Code、文件管理器、Windows Terminal，或任何你配置的命令行工具。
-侧边栏每个真实 Workspace 行的 **…** 菜单里，为每个配置的目标显示一行
+侧边栏 Workspace 行的 **…** 菜单和会话组件的右键菜单里，为每个配置的目标显示一行
 （"在 VS Code 中打开"、"在文件管理器中打开"、"在终端中打开"……）。
 
 ## 功能
@@ -21,8 +21,9 @@ VS Code、文件管理器、Windows Terminal，或任何你配置的命令行工
   （explorer → macOS 用 `open` / Linux 用 `xdg-open`；terminal →
   `wt -d` / `open -a Terminal` / `gnome-terminal --working-directory`）。
   任何显式自定义都以你的配置为准。
-- **菜单集成**：每个真实 Workspace 的溢出菜单按配置添加一行打开目标，文案
-  随界面语言切换（中文 / English）。
+- **菜单集成**：Workspace 溢出菜单和会话右键菜单按配置添加打开目标，文案
+  随界面语言切换（中文 / English）。会话菜单打开会话当前工作目录；当前目录未知时
+  回退到会话原始目录。
 - **主机侧启动**：配置的可执行文件以分离进程方式启动，目录作为最后一个参数；
   启动器比服务器活得更久。拒绝相对路径，且只运行**配置里**的命令（客户端只传
   目标 id + 路径）。

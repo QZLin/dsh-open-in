@@ -1,6 +1,6 @@
 {
   "name": "dsh-open-in",
-  "description": "Open a workspace directory from the DSH web GUI in a configurable launcher (VS Code / file explorer / Windows Terminal / any CLI).",
+  "description": "Open a workspace or session directory from the DSH web GUI in a configurable launcher (VS Code / file explorer / Windows Terminal / any CLI).",
   "version": "0.2.0",
   "license": "MIT",
   "keywords": [

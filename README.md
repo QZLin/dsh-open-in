@@ -4,10 +4,10 @@
 ![license](https://badgen.net/badge/license/MIT/blue)
 [![GitHub](https://badgen.net/badge/github/nevermindzzt%2Fdsh-open-in/black)](https://github.com/nevermindzzt/dsh-open-in)
 
-Open a DeepSeek Harness workspace directory in a launcher of your choice —
+Open a DeepSeek Harness workspace or session directory in a launcher of your choice —
 VS Code, File Explorer, Windows Terminal, or any command-line tool you
-configure — directly from the web GUI. Every real Workspace row in the
-sidebar gets an **…** overflow menu entry per configured target
+configure — directly from the web GUI. Workspace rows and session widgets in
+the sidebar offer an **…** or right-click menu entry per configured target
 ("Open in VS Code", "Open in File Explorer", "Open in Terminal", …).
 
 ## Features
@@ -25,8 +25,10 @@ sidebar gets an **…** overflow menu entry per configured target
   (explorer → `open` on macOS / `xdg-open` on Linux; terminal → `wt -d` /
   `open -a Terminal` / `gnome-terminal --working-directory`). Any explicit
   customization is authoritative.
-- **Menu integration**: adds one configurable launcher row per target to every
-  real Workspace's overflow menu, with locale-following labels (中文 / English).
+- **Menu integration**: adds one configurable launcher row per target to
+  Workspace overflow menus and session right-click menus, with locale-following
+  labels (中文 / English). Session actions open the session's current working
+  directory, falling back to its original directory when no current path is known.
 - **Host launch**: the configured executable is spawned detached with the
   directory as the last argument; the launcher outlives the server. Relative
   paths are refused, and only *configured* commands ever run (the client only
